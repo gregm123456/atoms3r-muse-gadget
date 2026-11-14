@@ -20,7 +20,16 @@ The firmware is based on Meta's
 AtomS3R board support lives in a
 [personal fork](https://github.com/gregm123456/muse-gadget-sdk) of the SDK
 (branch `atoms3r-port`), included here as a Git submodule at `muse-gadget-sdk/`.
-The submodule pins the exact SDK revision used to build the firmware.
+The outer repository's `main` branch pins the exact SDK revision used to build
+the screen-device firmware. The SDK fork's `atoms3r-port` branch is the
+screen-device development branch; the fork's `main` is separate and is not
+the AtomS3R port.
+
+The outer `merge-upstream-muse-sdk` and SDK `merge-upstream-2026-11-06`
+branches are earlier integration snapshots, before the screen-device
+push-to-talk changes. Newer upstream SDK changes are not automatically
+included in the port. The separate AtomS3R-CAM experiments are not this
+screen-device firmware.
 
 Clone with submodules:
 
@@ -47,18 +56,22 @@ pairing a device.
 |---|---|
 | ST7735 128×128 display, backlight, custom pixel avatar | Verified |
 | BLE pairing, Wi-Fi setup, reconnect after reboot | Verified |
-| Voice notes (hold the button; reply is text) | Verified |
-| Live voice calls (tap to start or end; reply audio in your Muse voice) | Verified |
+| Voice notes in hands-free mode (hold the button; reply is text) | Verified |
+| Live voice calls in hands-free and push-to-talk modes | Verified |
 | Home-network tunnel and device discovery through Muse | Verified |
 | `sensors.read`: BMI270 accelerometer, gyroscope, die temperature, plus orientation, moving, last-shake and a short in-memory motion history | Verified |
 | Shake continuously for about 2 s to hang up a call; face-down and still for 5 s sleeps the screen (`CONFIG_HOMEHUB_ATOMS3R_GESTURES`) | Implemented; 2 s threshold not yet hardware-tested |
 | Muse can show pictures on the screen (`display.draw_file` from Muse's files, any source; `display.draw_url` direct HTTPS works for some hosts only) | Verified |
-| Menu: volume, speaker, brightness, mic gain, auto-sleep, phone setup | Verified, bench screenshots |
+| Menu: volume, speaker, push-to-talk, brightness, mic gain, auto-sleep, phone setup | Verified |
 | Wi-Fi OTA updates | Enabled, **not tested**; use USB |
 | BMM150 compass, phone-camera video, IR | Not implemented |
 
-The single screen button does everything: tap = start or end a call, hold =
-voice note, double-tap = menu (in the menu, tap = next item, hold = select).
+The single screen button does everything: tap = start or end a call,
+double-tap = menu (in the menu, tap = next item, hold = select). Hands-free is
+the default: outside a call, hold to send a voice note. Enable **Push-to-talk**
+in the menu to use it for live calls; the selection is saved. In push-to-talk
+mode, a tap starts the call with the microphone muted, and holding the screen
+lets you talk. Release to listen and tap to end the call.
 Calls end after 30 minutes with no speech/audio, or after 2 hours total; the
 Muse server may impose a shorter idle limit.
 The screen wakes only on a button press; the button can't wake the chip from
